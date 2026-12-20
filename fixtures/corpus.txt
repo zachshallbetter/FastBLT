@@ -1,0 +1,8 @@
+The byte latent transformer works directly on bytes instead of tokenizer symbols.
+A local encoder groups raw bytes into deterministic patches.
+A latent transformer reasons over patch representations.
+A local decoder predicts the next bytes for the active patch.
+Fast byte latent transformer decoding can draft bytes and verify them with the full model.
+Verified speculation preserves greedy output while reducing expensive model calls.
+Rust makes the runtime explicit, deterministic, and inspectable.
+The prototype is small, but the contract is serious: no hidden tokenizer, no silent fallback claims, and no fake benchmark numbers.

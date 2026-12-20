@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FastBLT Rust Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell" data-component="fast-blt-lab">
+      <section class="masthead" data-component="masthead">
+        <div>
+          <p class="eyebrow">Tokenizer-free byte decoding</p>
+          <h1>FastBLT<br />Rust Lab</h1>
+        </div>
+        <p class="lede">A local workbench for byte transformers, deterministic patching, checkpointed byte modeling, and verified speculative decoding.</p>
+      </section>
+
+      <section class="board" data-component="generation-board">
+        <form id="generate-form" class="panel controls" data-component="control-panel">
+          <div class="section-label">Run Config</div>
+          <label>
+            Engine
+            <select id="engine">
+              <option value="speculative-harness">Verified speculative harness</option>
+              <option value="transformer">Tiny byte transformer</option>
+              <option value="neural">Checkpointed byte memory model</option>
+            </select>
+          </label>
+          <label>
+            Prompt
+            <textarea id="prompt" rows="7">The byte latent transformer</textarea>
+          </label>
+          <div class="grid-two">
+            <label>
+              Decode mode
+              <select id="mode">
+                <option value="speculative">BLT-S verified speculation</option>
+                <option value="baseline">Baseline byte-by-byte</option>
+              </select>
+            </label>
+            <label>
+              Max bytes
+              <input id="max-bytes" type="number" min="1" max="512" value="128" />
+            </label>
+          </div>
+          <label>
+            Draft window
+            <input id="draft-window" type="number" min="1" max="32" value="6" />
+          </label>
+          <button type="submit">Generate</button>
+        </form>
+
+        <section class="panel output" data-component="output-panel">
+          <div class="panel-header">
+            <div>
+              <div class="section-label">Output</div>
+              <h2>Verification View</h2>
+            </div>
+            <span id="match-pill" class="pill">idle</span>
+          </div>
+          <div class="compare-grid">
+            <article class="terminal-card">
+              <h3>Selected path</h3>
+              <pre id="output">Run generation to inspect output.</pre>
+            </article>
+            <article class="terminal-card muted-card">
+              <h3>Baseline greedy</h3>
+              <pre id="baseline-output">Only shown for speculative runs.</pre>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="metrics" data-component="metrics-grid">
+        <article class="metric"><span>Bytes</span><strong id="bytes-generated">-</strong></article>
+        <article class="metric"><span>Verifier passes</span><strong id="verifier-calls">-</strong></article>
+        <article class="metric"><span>Byte checks</span><strong id="verifier-byte-checks">-</strong></article>
+        <article class="metric"><span>Draft calls</span><strong id="draft-calls">-</strong></article>
+        <article class="metric"><span>Accepted</span><strong id="accepted-bytes">-</strong></article>
+        <article class="metric"><span>Rejected</span><strong id="rejected-bytes">-</strong></article>
+        <article class="metric"><span>Acceptance</span><strong id="acceptance-rate">-</strong></article>
+        <article class="metric"><span>Pass reduction</span><strong id="call-reduction">-</strong></article>
+        <article class="metric"><span>Effective cost</span><strong id="effective-cost">-</strong></article>
+        <article class="metric"><span>Cost reduction</span><strong id="cost-reduction">-</strong></article>
+        <article class="metric wide"><span>Checkpoint</span><strong id="checkpoint-status">-</strong></article>
+      </section>
+
+      <section class="panel patch-panel" data-component="patch-trace-panel">
+        <div class="panel-header">
+          <div>
+            <div class="section-label">Trace</div>
+            <h2>Deterministic Byte Patches</h2>
+          </div>
+          <span class="subtle">hover for byte ranges</span>
+        </div>
+        <div id="patches" class="patches"></div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
